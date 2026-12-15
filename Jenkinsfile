@@ -18,6 +18,7 @@ pipeline {
     }
 
     stages {
+
         stage('Checkout') {
             steps {
                 checkout scm
@@ -33,18 +34,20 @@ pipeline {
         stage('Start database') {
             steps {
                 bat '"%DOCKER_COMPOSE%" up -d db'
+
                 bat '"%DOCKER_COMPOSE%" exec -T db pg_isready -U %POSTGRES_USER% -d %POSTGRES_DB%'
             }
         }
 
         stage('Unit tests') {
             steps {
-                bat '"%DOCKER_COMPOSE%" run --rm -v "%WORKSPACE%:/app" api python -m pytest tests/unit -v --junitxml=/app/unit-test-results.xml'
+                bat '"%DOCKER_COMPOSE%" run --rm -v "%WORKSPACE%\\backend:/app" api python -m pytest tests/unit -v --junitxml=/app/unit-test-results.xml'
             }
+
             post {
                 always {
                     junit allowEmptyResults: true,
-                          testResults: 'unit-test-results.xml'
+                          testResults: 'backend/unit-test-results.xml'
                 }
             }
         }
@@ -55,23 +58,25 @@ pipeline {
 
                 bat '"%DOCKER_COMPOSE%" exec -T db psql -U %POSTGRES_USER% -d %POSTGRES_DB% -c "CREATE DATABASE freshmart_test;"'
 
-                bat '"%DOCKER_COMPOSE%" run --rm -v "%WORKSPACE%:/app" -e TEST_DATABASE_URL=postgresql+psycopg://freshmart_user:FreshMart123@db:5432/freshmart_test api python -m pytest tests/integration -v --junitxml=/app/integration-test-results.xml'
+                bat '"%DOCKER_COMPOSE%" run --rm -v "%WORKSPACE%\\backend:/app" -e TEST_DATABASE_URL=postgresql+psycopg://freshmart_user:FreshMart123@db:5432/freshmart_test api python -m pytest tests/integration -v --junitxml=/app/integration-test-results.xml'
             }
+
             post {
                 always {
                     junit allowEmptyResults: true,
-                          testResults: 'integration-test-results.xml'
+                          testResults: 'backend/integration-test-results.xml'
                 }
             }
         }
 
         stage('SAST - Bandit') {
             steps {
-                bat '"%DOCKER_COMPOSE%" run --rm -v "%WORKSPACE%:/app" api bandit -r app -c .bandit -f txt -o /app/bandit-report.txt'
+                bat '"%DOCKER_COMPOSE%" run --rm -v "%WORKSPACE%\\backend:/app" api bandit -r app -c .bandit -f txt -o /app/bandit-report.txt'
             }
+
             post {
                 always {
-                    archiveArtifacts artifacts: 'bandit-report.txt',
+                    archiveArtifacts artifacts: 'backend/bandit-report.txt',
                                      allowEmptyArchive: true
                 }
             }
