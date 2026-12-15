@@ -1,0 +1,57 @@
+name: FreshMart CI and Release
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+  packages: write
+jobs:
+  test-and-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install backend dependencies
+        working-directory: backend
+        run: pip install -r requirements-dev.txt
+      - name: Unit tests
+        working-directory: backend
+        run: python -m pytest tests/unit -v
+      - name: Integration tests (SQLite test adapter)
+        working-directory: backend
+        run: python -m pytest tests/integration -v
+      - name: SAST with Bandit
+        working-directory: backend
+        run: bandit -r app -c .bandit
+      - name: Dependency vulnerability audit
+        working-directory: backend
+        run: pip-audit -r requirements.txt
+  publish-images:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: test-and-scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push API
+        uses: docker/build-push-action@v6
+        with:
+          context: ./backend
+          push: true
+          tags: ghcr.io/${{ github.repository_owner }}/freshmart-api:${{ github.ref_name }}
+      - name: Build and push web
+        uses: docker/build-push-action@v6
+        with:
+          context: ./frontend
+          push: true
+          tags: ghcr.io/${{ github.repository_owner }}/freshmart-web:${{ github.ref_name }}

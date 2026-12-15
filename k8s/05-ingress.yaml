@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: freshmart
+  namespace: freshmart
+spec:
+  rules:
+    - host: freshmart.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: freshmart-web
+                port:
+                  number: 80

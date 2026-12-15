@@ -1,0 +1,18 @@
+namespace: freshmart
+images:
+  api: freshmart-api:local
+  web: freshmart-web:local
+  postgres: postgres:16-alpine
+replicaCount: 2
+postgres:
+  database: freshmart
+  user: freshmart_user
+  password: FreshMart123
+  storage: 2Gi
+service:
+  web:
+    type: NodePort
+    port: 80
+    nodePort: 30080
+  api:
+    port: 8000

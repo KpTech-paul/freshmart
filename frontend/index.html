@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FreshMart | Supermarket Management</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="brand">Fresh<span>Mart</span></div><div class="tag">Kigali · Kimironko · Remera · Nyabugogo</div></header>
+<main>
+  <section class="hero"><div><p class="eyebrow">SMART RETAIL MANAGEMENT</p><h1>Good business<br><span>starts fresh.</span></h1><p>Manage products, checkout, inventory and daily performance across all branches.</p></div><div class="hero-mark">FM</div></section>
+  <nav class="tabs"><button class="active" data-tab="pos">Point of Sale</button><button data-tab="inventory">Inventory</button><button data-tab="suppliers">Supplier orders</button><button data-tab="reports">Daily report</button></nav>
+  <section id="pos" class="panel">
+    <div class="section-head"><div><p class="eyebrow">CHECKOUT</p><h2>Point of Sale</h2></div><span class="pill">RWF · Rwanda</span></div>
+    <div class="grid"><div class="card wide"><label>Find a product</label><input id="search" placeholder="Search product name..." oninput="loadProducts()"><div id="products" class="products"></div></div>
+    <div class="card"><label>Checkout</label><div id="cart" class="muted">Select a product to begin.</div><label>Customer phone (loyalty)</label><input id="phone" placeholder="078..."><button class="primary" onclick="checkout()">Complete sale</button><p id="checkoutMsg" class="muted"></p></div></div>
+  </section>
+  <section id="inventory" class="panel hidden"><div class="section-head"><div><p class="eyebrow">STOCK CONTROL</p><h2>Inventory</h2></div><button class="secondary" onclick="loadInventory()">Refresh</button></div><div class="card"><div id="inventoryTable"></div></div></section>
+  <section id="suppliers" class="panel hidden"><div class="section-head"><div><p class="eyebrow">PROCUREMENT</p><h2>Supplier orders</h2></div></div><div class="card form"><input id="supplier" placeholder="Supplier name"><input id="orderProduct" placeholder="Product name"><input id="orderQty" type="number" min="1" placeholder="Quantity"><button class="primary" onclick="placeOrder()">Create order</button><p id="orderMsg"></p></div></section>
+  <section id="reports" class="panel hidden"><div class="section-head"><div><p class="eyebrow">PERFORMANCE</p><h2>Daily sales overview</h2></div><button class="secondary" onclick="loadReport()">Refresh</button></div><div class="stats"><div class="card"><p class="muted">Transactions</p><h2 id="salesCount">—</h2></div><div class="card"><p class="muted">Revenue</p><h2 id="revenue">—</h2><small>Rwandan francs</small></div></div></section>
+</main><footer>FreshMart Management System <span>Coursework demonstration · v1.0</span></footer>
+<script src="app.js"></script>
+</body></html>

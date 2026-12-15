@@ -1,0 +1,439 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | FreshMart</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .page-actions {
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:15px;
+            margin-bottom:22px;
+            flex-wrap:wrap;
+        }
+
+        .search-box {
+            display:flex;
+            align-items:center;
+            gap:10px;
+            background:white;
+            border:1px solid var(--border);
+            padding:11px 14px;
+            border-radius:8px;
+            min-width:260px;
+        }
+
+        .search-box input {
+            border:0;
+            outline:none;
+            width:100%;
+            font:inherit;
+            font-size:12px;
+        }
+
+        .filter-select {
+            padding:11px;
+            border:1px solid var(--border);
+            border-radius:8px;
+            background:white;
+            font:inherit;
+            font-size:12px;
+        }
+
+        .table-actions {
+            display:flex;
+            gap:7px;
+        }
+
+        .action-btn {
+            border:0;
+            background:#f0f5f2;
+            color:var(--primary);
+            padding:7px;
+            border-radius:6px;
+            cursor:pointer;
+        }
+
+        .delete-btn {
+            background:#fff0f0;
+            color:#d64b4b;
+        }
+
+        .modal {
+            display:none;
+            position:fixed;
+            inset:0;
+            background:rgba(0,0,0,.45);
+            z-index:2000;
+            align-items:center;
+            justify-content:center;
+            padding:15px;
+        }
+
+        .modal.show {
+            display:flex;
+        }
+
+        .modal-content {
+            background:white;
+            border-radius:12px;
+            padding:25px;
+            width:100%;
+            max-width:520px;
+            max-height:90vh;
+            overflow-y:auto;
+        }
+
+        .modal-header {
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:22px;
+        }
+
+        .modal-header h2 {
+            font-size:18px;
+        }
+
+        .close-modal {
+            border:0;
+            background:none;
+            font-size:24px;
+            cursor:pointer;
+        }
+
+        .form-grid {
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:15px;
+        }
+
+        .form-group {
+            display:flex;
+            flex-direction:column;
+            gap:7px;
+        }
+
+        .form-group.full {
+            grid-column:1/-1;
+        }
+
+        .form-group label {
+            font-size:11px;
+            font-weight:600;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding:12px;
+            border:1px solid var(--border);
+            border-radius:7px;
+            outline:none;
+            font:inherit;
+            font-size:12px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color:var(--primary);
+        }
+
+        .form-buttons {
+            display:flex;
+            justify-content:flex-end;
+            gap:10px;
+            margin-top:22px;
+        }
+
+        .secondary-button {
+            padding:11px 16px;
+            background:#f0f2f3;
+            border:0;
+            border-radius:7px;
+            cursor:pointer;
+        }
+
+        .product-summary {
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:15px;
+            margin-bottom:22px;
+        }
+
+        .summary-card {
+            background:white;
+            border:1px solid var(--border);
+            border-radius:10px;
+            padding:18px;
+        }
+
+        .summary-card small {
+            color:var(--muted);
+            font-size:11px;
+        }
+
+        .summary-card h2 {
+            font-size:22px;
+            margin-top:10px;
+        }
+
+        .category-badge {
+            background:#edf7f0;
+            color:var(--primary);
+            padding:5px 9px;
+            border-radius:20px;
+            font-size:10px;
+        }
+
+        @media(max-width:600px) {
+            .form-grid {
+                grid-template-columns:1fr;
+            }
+            .form-group.full {
+                grid-column:auto;
+            }
+            .product-summary {
+                grid-template-columns:1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon"><i data-lucide="shopping-basket"></i></div>
+            <span>Fresh<span class="brand-green">Mart</span></span>
+        </div>
+
+        <div class="menu-label">MAIN MENU</div>
+
+        <nav class="navigation">
+            <a href="../index.html" class="nav-link">
+                <i data-lucide="layout-dashboard"></i> Dashboard
+            </a>
+            <a href="products.html" class="nav-link active">
+                <i data-lucide="package"></i> Products
+            </a>
+            <a href="../freshmart_frontend_modules/pages/inventory.html" class="nav-link">
+                <i data-lucide="warehouse"></i> Inventory
+            </a>
+            <a href="../freshmart_frontend_modules/pages/pos.html" class="nav-link">
+                <i data-lucide="shopping-cart"></i> Point of Sale
+            </a>
+            <a href="../freshmart_frontend_modules/pages/customers.html" class="nav-link">
+                <i data-lucide="users"></i> Customers
+            </a>
+            <a href="../freshmart_frontend_modules/pages/suppliers.html" class="nav-link">
+                <i data-lucide="truck"></i> Suppliers
+            </a>
+            <a href="../freshmart_frontend_modules/pages/branches.html" class="nav-link">
+                <i data-lucide="store"></i> Branches
+            </a>
+        </nav>
+
+        <div class="menu-label">MANAGEMENT</div>
+
+        <nav class="navigation">
+            <a href="../freshmart_frontend_modules/pages/reports.html" class="nav-link">
+                <i data-lucide="chart-no-axes-combined"></i> Reports
+            </a>
+            <a href="../freshmart_frontend_modules/pages/settings.html" class="nav-link">
+                <i data-lucide="settings"></i> Settings
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">FM</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>System Admin</small>
+                </div>
+                <i data-lucide="chevron-down"></i>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="breadcrumb">
+                Pages / <strong>Products</strong>
+            </div>
+
+            <div class="topbar-right">
+                <div class="date-display" id="currentDate"></div>
+                <button class="icon-button">
+                    <i data-lucide="bell"></i>
+                </button>
+                <div class="top-avatar">FM</div>
+            </div>
+        </header>
+
+        <section class="content">
+
+            <div class="welcome-section">
+                <div>
+                    <h1>Product Management</h1>
+                    <p>Manage your supermarket products, prices and categories.</p>
+                </div>
+
+                <button class="primary-button" id="addProductBtn">
+                    <i data-lucide="plus"></i> Add Product
+                </button>
+            </div>
+
+            <div class="product-summary">
+                <div class="summary-card">
+                    <small>Total Products</small>
+                    <h2 id="productCount">0</h2>
+                </div>
+
+                <div class="summary-card">
+                    <small>Total Stock Units</small>
+                    <h2 id="stockCount">0</h2>
+                </div>
+
+                <div class="summary-card">
+                    <small>Low Stock Products</small>
+                    <h2 id="lowStockProducts">0</h2>
+                </div>
+            </div>
+
+            <div class="panel">
+
+                <div class="page-actions">
+                    <div class="search-box">
+                        <i data-lucide="search"></i>
+                        <input type="text" id="searchProduct"
+                               placeholder="Search products...">
+                    </div>
+
+                    <select id="categoryFilter" class="filter-select">
+                        <option value="">All Categories</option>
+                        <option value="Food">Food</option>
+                        <option value="Beverages">Beverages</option>
+                        <option value="Dairy">Dairy</option>
+                        <option value="Household">Household</option>
+                        <option value="Personal Care">Personal Care</option>
+                    </select>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Barcode</th>
+                                <th>Product Name</th>
+                                <th>Category</th>
+                                <th>Price (RWF)</th>
+                                <th>Stock</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="productsTable">
+                            <tr>
+                                <td colspan="5" class="empty-state">
+                                    Loading products...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+            <footer>
+                <p>© 2026 FreshMart Supermarket Management System.</p>
+                <p>Smart Management. Fresh Choices.</p>
+            </footer>
+
+        </section>
+    </main>
+</div>
+
+<!-- ADD PRODUCT MODAL -->
+
+<div class="modal" id="productModal">
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2 id="modalTitle">Add New Product</h2>
+            <button class="close-modal" id="closeModal">&times;</button>
+        </div>
+
+        <form id="productForm">
+
+            <div class="form-grid">
+
+                <div class="form-group full">
+                    <label>Product Name</label>
+                    <input type="text" id="productName" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Barcode</label>
+                    <input type="text" id="productBarcode" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Branch</label>
+                    <select id="productBranch" required>
+                        <option value="">Loading branches...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="productCategory" required>
+                        <option value="">Select category</option>
+                        <option>Food</option>
+                        <option>Beverages</option>
+                        <option>Dairy</option>
+                        <option>Household</option>
+                        <option>Personal Care</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Price (RWF)</label>
+                    <input type="number" id="productPrice"
+                           min="0" step="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Stock Quantity</label>
+                    <input type="number" id="productStock"
+                           min="0" required>
+                </div>
+
+            </div>
+
+            <div class="form-buttons">
+                <button type="button" class="secondary-button"
+                        id="cancelProduct">Cancel</button>
+
+                <button type="submit" class="primary-button">
+                    Save Product
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script src="../js/products.js"></script>
+</body>
+</html>
