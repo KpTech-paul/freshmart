@@ -13,7 +13,8 @@ pipeline {
         POSTGRES_USER = 'freshmart_user'
         POSTGRES_PASSWORD = 'FreshMart123'
         POSTGRES_DB = 'freshmart'
-
+        API_HOST_PORT = '8001'
+        WEB_HOST_PORT = '8082'
         COMPOSE_PROJECT_NAME = 'freshmart-jenkins'
     }
 

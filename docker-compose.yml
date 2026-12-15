@@ -27,7 +27,7 @@ services:
       db:
         condition: service_healthy
     ports:
-      - "8000:8000"
+      - "${API_HOST_PORT:-8000}:8000"
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
       interval: 10s
@@ -42,7 +42,7 @@ services:
       api:
         condition: service_healthy
     ports:
-      - "8081:80"
+      - "${WEB_HOST_PORT:-8081}:80"
     restart: unless-stopped
 
 volumes:
