@@ -84,7 +84,7 @@ pipeline {
 
         stage('Dependency audit') {
             steps {
-                bat '"%DOCKER_COMPOSE%" run --rm api pip-audit -r requirements.txt'
+                bat '"%DOCKER_COMPOSE%" run --rm api pip-audit'
             }
         }
 
