@@ -1,3 +1,10 @@
-[bandit]
-exclude_dirs = tests
-skips = B101
+
+exclude_dirs:
+  - tests
+
+skips: []
+
+exclude_dirs:
+  - tests
+
+skips: []
