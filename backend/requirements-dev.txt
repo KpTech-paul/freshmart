@@ -4,4 +4,11 @@ uvicorn[standard]==0.34.0
 SQLAlchemy==2.0.38
 psycopg[binary]==3.2.5
 pydantic==2.10.6
+
+# Testing dependencies
+pytest==9.0.3
+httpx==0.28.1
+
+# Security scanning
+bandit==1.8.3
 pip-audit==2.10.1
